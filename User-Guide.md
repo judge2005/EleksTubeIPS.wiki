@@ -20,6 +20,22 @@ This screen allows you to change the clock face and the weather icons.
 * You can delete clock faces by clicking on the trash can icon - you can delete the currently selected set.
 
 ![Clock Faces](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/faces.jpg)
+# Weather
+This screen allows you to configure the weather forecast shown when *Display* mode is set to *weather*.
+
+The weather information is retrieved from [openweathermap.org](https://openweathermap.org/) using version 2.5 of their API. You will need to get an API key from them to use with this software. This free plan allows you to make 1,000,000 calls to their API per month. That is over 32,000 calls per day, or around 1 call every 3 seconds. The firmware makes a call once every 30 minutes, so you could run several clocks with the one API key and not worry.
+
+The code for retrieval of the weather data is well encapsulated, so if you have some other source of data you would prefer to use, you could always write a class to do so.
+
+On this screen you will need to provide:
+* Your API key
+* The latitude and longitude you want the weather forecast for. It isn't hard to get this from google.
+* Choose *Imperial* for farenheit and *Metric* for celsius. Openweathermap reports the temperatures in Kelvin, but I didn't think anyone would want to display those.
+
+You can also click the *Get Weather* button to force an update if you want to. The display can take over 10 seconds to redraw with the new data.
+
+![Clock Faces](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/weather.jpg)
+
 # Info
 This screen is for the data nerds amongst you. It shows interesting information about the clock such as IP address, MAC address, Program size, free heap, file system size, free space on the file system, last time it synced the time with NTP etc. etc.
 
