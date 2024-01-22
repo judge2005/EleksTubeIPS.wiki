@@ -1,6 +1,16 @@
 Remember that hostname in the config portal? Go to [elekstubeips.local](http://elekstubeips.local) (or *whateverhostnameyouentered*.local) and you will see this display. If the device you are on doesn't recognize *.local* hostnames, you will need the IP address that is displayed briefly when the clock connects to WiFi (if you don't remember it, just unplug the clock and plug it back in).
 
 Clicking on the three bars at the top left of the page allows you to navigate to each screen.
+
+When you make a change with this GUI it is immediately reflected in the clock display. You don't need to hit a save or a set button. The changes you make will also be saved to non-volatile storage every 60 sceonds or so, so if you cycle the power on the clock it will come back up in the same state.
+#Status Display
+If an important event occurs, a message is displayed for about 5 seconds at the bottom of each screen. Typically you only see these as the clock starts up, typically in this order:
+* _setup..._
+* _Connecting..._ - The clock is trying to connect to WiFi
+* The clock's SSID
+* The clock's IP address
+* _AP Destroyed_ - This only if the clock created an access point because it couldn't connect to WiFi. The access point is closed 30 seconds after it successfully connects.
+* _NTP time received..._
 # Clock
 You can set the clock display format using the clock menu. All changes are immediately reflected in the clock display. A key field here is the *Timezone Definition*, this sets the timezone and the DST rules. Follow the link on the GUI to find the right string for your location:
 
