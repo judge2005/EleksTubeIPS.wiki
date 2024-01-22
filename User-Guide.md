@@ -3,7 +3,7 @@ Remember that hostname in the config portal? Go to [elekstubeips.local](http://e
 Clicking on the three bars at the top left of the page allows you to navigate to each screen.
 
 When you make a change with this GUI it is immediately reflected in the clock display, and any change you make directly on the clock will also be immediately reflected in this GUI. You don't need to hit a save or a set button. The changes you make will also be saved to non-volatile storage every 60 seconds or so, so if you cycle the power on the clock it will come back up in the same state.
-#Status Display
+# Status Display
 If an important event occurs, a message is displayed for about 5 seconds at the bottom of each screen. Typically you only see these as the clock starts up, typically in this order:
 * _setup..._
 * _Connecting..._ - The clock is trying to connect to WiFi
