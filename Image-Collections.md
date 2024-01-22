@@ -13,3 +13,36 @@ The name that appears in the GUI is just the filename with the *.tar.gz* extensi
 Weather icon sets have to be in *.tar.gz* format - if you're on a Mac or Linux you can use a command line shell to create these, otherwise there are online tools such as [this one](https://archive.online-convert.com/convert-to-gz). There are two provided in the data/ip/weather directory.
 
 The file should contain 18 BMP files, 9 for daytime conditions and 9 for nighttime conditions. These are named after the icons used by [openweathermap.org](https://openweathermap.org/weather-conditions). The BMP files can be 1, 4, 8, 16 or 24 bit BMP files and should be smaller than or equal to 128x128 pixels.
+# Image Conversion Tool
+There is a python script in the *tools* directory called *batch_convert_images.py*. Python was an obvious choice to write this in as you will already have it installed if you have built the firmware, and it comes with a good set of libraries for writing tools like this.
+
+Run it with the -h argument to see this help:
+```text
+usage: batch_convert_images.py [-h] [-b BACKGROUND_COLOR] [-o OUTPUT] [-p {1,8,16,24,32}] [-d] [-c COLS] [-r ROWS] [-t] [-f] [-i] [-s] file [file ...]
+
+Batch convert image files, including output to 16 bit RGB565 format (which is the default). This is the format used directly by the displays used by the clock.
+
+positional arguments:
+  file
+
+options:
+  -h, --help            show this help message and exit
+  -b BACKGROUND_COLOR, --background BACKGROUND_COLOR
+                        background color used when downsampling images with an alpha channel, e.g WHITE or BLACK - defaults to BLACK
+  -o OUTPUT, --output OUTPUT
+                        output file type - defaults to bmp
+  -p {1,8,16,24,32}, --bpp {1,8,16,24,32}
+                        bits per pixel - defaults to 16
+  -d, --dither          use dithering when downsampling
+  -c COLS, --cols COLS  number of columns to split input into - defaults to 1
+  -r ROWS, --rows ROWS  number of rows to split input into - defaults to 1
+  -t, --trim            trim input image to content - applied after scaling if used
+  -f, --fuzzy           use a fuzzy trim when trimming, used in conjuction with -t
+  -i, --info            only show image info
+  -s, --scale           scale the input/tile to 135x240 maintaining aspect ratio
+```
+This will actually output any image format supported by the pillow library, but the aim is to produce .bmp files.
+
+When you run it, it will write the output images to the current directory and will happily overwrite what is already there. This is fine for cases like converting *.png* files to *.bmp* files because the source file name is guaranteed to be different. If it is a problem either save the originals or just have them in a different directory.
+
+As a general idea, the smaller the bits per pixel, the better as this produces smaller files. I have found that 8 bits is generally fine, especially if you combine it with dithering. To get some idea of what you are dealing with, run the script with *-i* flag which will tell you the size and number of colors in each image. Anyhow, you can just run the script multiple times with different arguments until you are happy with the results.
