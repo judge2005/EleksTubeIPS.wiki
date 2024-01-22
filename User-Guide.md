@@ -20,5 +20,8 @@ This screen allows you to change the clock face and the weather icons.
 * You can delete clock faces by clicking on the trash can icon - you can delete the currently selected set.
 
 ![Clock Faces](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/faces.jpg)
+# Info
+This screen is for the data nerds amongst you. It shows interesting information about the clock such as IP address, MAC address, Program size, free heap, file system size, free space on the file system, last time it synced the time with NTP etc. etc.
+
 # Buttons
 The *Mode* button on the clock cycles through the time, date and weather displays. If you have the Clock web page open at the time that you click this button, you will see the *Display* value change every time you click this button, which I think is pretty cool!
