@@ -46,3 +46,9 @@ This will actually output any image format supported by the pillow library, but 
 When you run it, it will write the output images to the current directory and will happily overwrite what is already there. This is fine for cases like converting *.png* files to *.bmp* files because the source file name is guaranteed to be different. If it is a problem either save the originals or just have them in a different directory.
 
 As a general idea, the smaller the bits per pixel, the better as this produces smaller files. I have found that 8 bits is generally fine, especially if you combine it with dithering. To get some idea of what you are dealing with, run the script with *-i* flag which will tell you the size and number of colors in each image. Anyhow, you can just run the script multiple times with different arguments until you are happy with the results.
+# Images on the Web
+* Look at the [displayArray project](https://github.com/JosueAGtz/displayArray) on github for some beautiful clock faces that include additional useful images like colons and am/pm. The project itself looks interesting too.
+* [EleksTubeHAX](https://github.com/aly-fly/EleksTubeHAX) is the project that started all this. It has all of the original faces provided by Eleksmaker.
+* [The original Eleksmaker upload tool](https://wiki.eleksmaker.com/doku.php?id=ips) has all those image files too. Remember that my batch conversion tool can dice and slice a single image in to multiple BMPs.
+* There are additional clock faces on the [Elekstube blog](https://elekstube.com/pages/elekstube-ips-faces-download) that were intended for use on V2 of their hardware.
+* [Aircookie Nixie Themes](https://github.com/Aircoookie/NixieThemes)
