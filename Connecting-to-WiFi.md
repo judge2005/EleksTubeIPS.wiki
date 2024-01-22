@@ -1,4 +1,4 @@
-The first time the clock runs this firmware, it will create an access point. Connect to it and you should be taken to a captive portal where you can configure your WiFi network details (sometimes you might need to connect to the AP more than once). The AP will have a name that ends in *elekstubeips*:
+The first time the clock runs this firmware, it will create an access point. Connect to it (the password is _secretsauce_) and you should be taken to a captive portal where you can configure your WiFi network details (sometimes you might need to connect to the AP more than once). The AP will have a name that ends in *elekstubeips*:
 
 ![WiFi](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/wifi.jpg)
 
