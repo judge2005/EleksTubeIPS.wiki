@@ -18,8 +18,8 @@ There is a python script in the *tools* directory called *batch_convert_images.p
 
 Run it with the -h argument to see this help:
 ```text
-usage: batch_convert_images.py [-?] [-b BACKGROUND_COLOR] [-o OUTPUT] [-p {1,8,16,24,32}] [-d] [-c COLS] [-r ROWS] [-w WIDTH] [-h HEIGHT] [-t] [-f] [-i]
-                               [-s]
+usage: batch_convert_images.py [-?] [-b BACKGROUND_COLOR] [-o OUTPUT] [-p {1,8,16,24,32}] [-d] [--brightness BRIGHTNESS] [--contrast CONTRAST] [-c COLS]
+                               [-r ROWS] [-w WIDTH] [-h HEIGHT] [-t] [-f] [-i] [-s]
                                file [file ...]
 
 Batch convert image files, including output to 16 bit RGB565 format (default!)
@@ -36,6 +36,9 @@ options:
   -p {1,8,16,24,32}, --bpp {1,8,16,24,32}
                         bits per pixel - defaults to 16
   -d, --dither          use dithering when downsampling
+  --brightness BRIGHTNESS
+                        Modify the brightness(!) >1.0 increases brightness, 1.0 = original brightness, 0.0 = black
+  --contrast CONTRAST   Modify the contrast >1.0 increases contrast, 1.0 = original contrasy, 0.0 = grey
   -c COLS, --cols COLS  number of columns to split input into - defaults to 1
   -r ROWS, --rows ROWS  number of rows to split input into - defaults to 1
   -w WIDTH, --width WIDTH
@@ -54,7 +57,7 @@ When you run it, it will write the output images to the current directory and wi
 As a general idea, the smaller the bits per pixel, the better as this produces smaller files. I have found that 8 bits is generally fine, especially if you combine it with dithering. To get some idea of what you are dealing with, run the script with *-i* flag which will tell you the size and number of colors in each image. Anyhow, you can just run the script multiple times with different arguments until you are happy with the results.
 # Images on the Web
 * The project has additional clock faces in [more_faces](https://github.com/judge2005/EleksTubeIPS/tree/main/more_faces).
-* Look at the [displayArray project](https://github.com/JosueAGtz/displayArray) on github for some beautiful clock faces that include additional useful images like colons and am/pm. The project itself looks interesting too.
+* Look at the [displayArray project](https://github.com/JosueAGtz/displayArray) on github for some beautiful clock faces that include additional useful images like colons and am/pm. The project itself looks interesting too. I find this command works well to get the correct gamma for the EleksTube clock: `batch_convert_images.py -p 8 --contrast 2.65 --brightness 0.5 -t *.png`
 * [EleksTubeHAX](https://github.com/aly-fly/EleksTubeHAX) is the project that started all this. It has all of the original faces provided by Eleksmaker.
 * [The original Eleksmaker upload tool](https://wiki.eleksmaker.com/doku.php?id=ips) has all those image files too. Remember that my batch conversion tool can dice and slice a single image in to multiple BMPs.
 * There are additional clock faces on the [Elekstube blog](https://elekstube.com/pages/elekstube-ips-faces-download) that were intended for use on V2 of their hardware.
