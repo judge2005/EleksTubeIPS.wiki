@@ -15,6 +15,8 @@ If you installed the previous version, you could get away with just choosing 'Fi
 Go [here](https://www.nixies.us/projects/elekstubeips-clock/) and scroll down to the _Installation_ section.
 
 - Choose 'Full Install'. If this is the first time installing this software, choose 'erase' from the dialog that pops up, otherwise you only need to install the software. If the clock can't connect to WiFi you will be given the option to configure the connection.
+### Other Web Download Tools
+[Adafruit WebSerial ESPTool](https://adafruit.github.io/Adafruit_WebSerial_ESPTool/). You can only flash four files at a time. Flash all but littlefs.bin first, then flash littlefs.bin. You will need the table of file names and locations in the section below.
 ## Using the Download Tool
 
 - Download [the espressif download tool](https://www.espressif.com/en/support/download/other-tools?keys=&field_type_tid%5B%5D=492)(!). The download includes documentation.
