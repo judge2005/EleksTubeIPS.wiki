@@ -1,53 +1,49 @@
-# Backup first!
+# Overview
+If this is your first install you might want to back up the existing firmware, however to do this you will need to [install python3 and esptool.py](https://docs.espressif.com/projects/esptool/en/latest/esp32/installation.html). If you don't care to do this, just skip to one of the installation options below.
 
-If you mess-up your clock, it's only your fault. Backup images from other uses DO NOT WORK as the firmware is locked by MAC address of ESP32.
+The preferred method of installation is to use a web browser, which has to be one of Chrome, Edge or Opera.
+# Backup #
+Once you have installed python and esptool.py run this command (replace _\<your port name\>_ with the actual port your clock is connected to and adjust for location of files etc):
+```
+python esptool.py --port <your port name> read_flash 0x0 0x400000 elekstubeipsv1.bin
+```
+# Installation #
+I recommend you do a full install, i.e. choose 'Full Install' if you use the web browser method, or flash all of the binaries if you use one of the other methods.
 
-## Install the USB Serial Port Device Driver
+If you installed the previous version, you could get away with just choosing 'Firmware Only' option if you use the web browser method, or just flashing _firmware.bin_ if you use one of the other methods.
+## Using a Web Browser
+Go [here](https://www.nixies.us/projects/elekstubeips-clock/) and scroll down to the _Installation_ section.
 
-[EleksTube instructions](https://wiki.eleksmaker.com/doku.php?id=ips) instruct for installing a serial port driver.
+- Choose 'Full Install'. If this is the first time installing this software, choose 'erase' from the dialog that pops up, otherwise you only need to install the software. If the clock can't connect to WiFi you will be given the option to configure the connection.
+## Using the Download Tool
 
-On Windows 10, plug-in the cable and run Windows Update. It will find and install the driver.
+- Download [the espressif download tool](https://www.espressif.com/en/support/download/other-tools?keys=&field_type_tid%5B%5D=492)(!). The download includes documentation.
+- Download the binaries below.
+- Use the tool to flash the binaries to your clock
 
-On Linux and Mac it works out of the box.
+These are the binaries and the locations they need to be flashed to:
 
-## Save your original FW
+| Binary | Location |
+| ------------- | ------------- |
+| bootloader.bin | 0x1000 |
+| partitions.bin | 0x8000 |
+| boot_app0.bin | 0xe000 |
+| firmware.bin | 0x10000 |
+| littlefs.bin | 0x180000 |
 
-### Linux/Mac
-
-* Install [esptool.py](https://docs.espressif.com/projects/esptool/en/latest/esp32/). On Mac I used [homebrew](https://brew.sh/) to install it.
-* Figure out what the port is, and use esptool.py to read the image. For me:
-  esptool.py --port /dev/cu.usbserial-120 read_flash 0x00000 0x400000 backup1.bin
-
-### windows
-
-* Use the same process as for Linux above or...
-* Download the esp32 flash download tool and use it as document in [this reddit discussion](https://community.platformio.org/t/export-of-binary-firmware-files-for-esp32-download-tool/9253).
-
-# Building the Firmware
-
-These instructions assume you already know how to use platform.io, and just need to know WHAT to do.
-
-## Download the Code
-
-You're either reading this file after downloading it already, or you're reading it on github.  I'll assume you can figure out how to get the code from github and put it somewhere on your local machine.  This is your preference.
-
-## Setup Platform IO
-
-If you don't already have platform.io installed, go to [https://platformio.org/](https://platformio.org/install/ide?install=vscode) and follow the instructions there. This project uses the VSCode version.
-
-### Modify platformio.ini
-
-* Change _upload_port_ and _monitor_port_ to match whatever port your clock is plugged in to.
-* For "SI HAI clock" also add RTC by Makuna (developed on 2.3.5) https://github.com/Makuna/Rtc/wiki
-
-# Upload New Firmware
-
-Connect the clock to your computer with USB.
-
-## Upload SPIFFS
-
-In the alien tab, under esp32dev/Platform, select *Upload Filesystem Image*. It should download all the tools it needs and upload the result.
-
-## Compile and Upload the Code
-
-Once the SPIFFS have uploaded, build and upload the code - In the alien tab, under esp32dev/General select *Upload and Monitor*. It will build the binary and upload it. The clock will restart and display the time, though the timezone may be incorrect (you can change this after you have connected the clock to WiFi).
+## Using the Command Line
+- [Install python3 and download esptool.py](https://docs.espressif.com/projects/esptool/en/latest/esp32/installation.html).
+- Download the attached binaries.
+- Run the command below. Replace _\<your port name\>_ with whatever port your clock is connected to.
+```
+python esptool.py --chip esp32 --port <your port name> --baud 460800 --before default_reset --after hard_reset write_flash -z --flash_mode dio --flash_freq 40m --flash_size 4MB 0x1000 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin 0x180000 littlefs.bin
+```
+# Restore the Original Firmware
+If you want to or need to:
+```
+python esptool.py --port <your port name> write_flash --flash_freq  0x0 elekstubeipsv1.bin
+```
+You might need to specify baud rate and flash frequency
+# Notes
+- Naturally esptool.py may not be in the same directory as the binaries
+- python might be called _python3_
