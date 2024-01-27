@@ -5,7 +5,7 @@ The preferred method of installation is to use a web browser, which has to be on
 # Backup #
 Once you have installed python and esptool.py run this command (replace _\<your port name\>_ with the actual port your clock is connected to and adjust for location of files etc):
 ```
-python esptool.py --port <your port name> read_flash 0x0 0x400000 elekstubeipsv1.bin
+esptool.py --port <your port name> read_flash 0x0 0x400000 elekstubeipsv1.bin
 ```
 # Installation #
 I recommend you do a full install, i.e. choose 'Full Install' if you use the web browser method, or flash all of the binaries if you use one of the other methods.
@@ -43,7 +43,7 @@ python esptool.py --chip esp32 --port <your port name> --baud 460800 --before de
 # Restore the Original Firmware
 If you want to or need to:
 ```
-python esptool.py --port <your port name> write_flash --flash_freq  0x0 elekstubeipsv1.bin
+esptool.py --port <your port name> write_flash 0x0 elekstubeipsv1.bin
 ```
 You might need to specify baud rate and flash frequency
 # Notes
