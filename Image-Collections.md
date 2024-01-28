@@ -14,12 +14,16 @@ Weather icon sets have to be in *.tar.gz* format - if you're on a Mac or Linux y
 
 The file should contain 18 BMP files, 9 for daytime conditions and 9 for nighttime conditions. These are named after the icons used by [openweathermap.org](https://openweathermap.org/weather-conditions). The BMP files can be 1, 4, 8, 16 or 24 bit BMP files and should be smaller than or equal to 128x128 pixels.
 # Image Conversion Tool
-There is a python script in the *tools* directory called *batch_convert_images.py*. Python was an obvious choice to write this in as you will already have it installed if you have built the firmware, and it comes with a good set of libraries for writing tools like this.
+There is a python script in the *tools* directory called *batch_convert_images.py*. Python was an obvious choice to write this in as you will already have it installed if you have built the firmware, and it comes with a good set of libraries for writing tools like this. You may need to install some additional python libraries:
+```text
+pip install pillow
+pip install cairosvg
+```
 
 Run it with the -h argument to see this help:
 ```text
-usage: batch_convert_images.py [-?] [-b BACKGROUND_COLOR] [-o OUTPUT] [-p {1,8,16,24,32}] [-d] [--brightness BRIGHTNESS] [--contrast CONTRAST] [-c COLS]
-                               [-r ROWS] [-w WIDTH] [-h HEIGHT] [-t] [-f] [-i] [-s]
+usage: batch_convert_images.py [-?] [-b BACKGROUND_COLOR] [-o OUTPUT] [-p {1,8,16,24,32}] [-d] [--brightness BRIGHTNESS] [--add ADD] [--contrast CONTRAST]
+                               [-c COLS] [-r ROWS] [-w WIDTH] [-h HEIGHT] [-t] [-f] [-i] [-s] [--scale_icon]
                                file [file ...]
 
 Batch convert image files, including output to 16 bit RGB565 format (default!)
@@ -38,6 +42,7 @@ options:
   -d, --dither          use dithering when downsampling
   --brightness BRIGHTNESS
                         Modify the brightness(!) >1.0 increases brightness, 1.0 = original brightness, 0.0 = black
+  --add ADD             Add a value to each pixel, use a negative value to subtract from each pixel
   --contrast CONTRAST   Modify the contrast >1.0 increases contrast, 1.0 = original contrasy, 0.0 = grey
   -c COLS, --cols COLS  number of columns to split input into - defaults to 1
   -r ROWS, --rows ROWS  number of rows to split input into - defaults to 1
@@ -49,6 +54,7 @@ options:
   -f, --fuzzy           use a fuzzy trim when trimming, used in conjuction with -t
   -i, --info            only show image info
   -s, --scale           scale the input/tile to 135x240 maintaining aspect ratio
+  --scale_icon          scale the input/tile to 128x128 maintaining aspect ratio
 ```
 This will actually output any image format supported by the pillow library, but the aim is to produce .bmp files. Note that if it is processing a binary file (ends in .bin) it doesn't down-sample, scale, trim etc. The resulting .bmp file can be processed after it has been created
 
