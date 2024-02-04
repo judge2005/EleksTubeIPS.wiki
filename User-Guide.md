@@ -1,8 +1,3 @@
-Remember that hostname in the config portal? Go to [elekstubeips.local](http://elekstubeips.local) (or *whateverhostnameyouentered*.local) and you will see this display. If the device you are on doesn't recognize *.local* hostnames, you will need the IP address that is displayed briefly when the clock connects to WiFi (if you don't remember it, just unplug the clock and plug it back in).
-
-Clicking on the three bars at the top left of the page allows you to navigate to each screen.
-
-When you make a change with this GUI it is immediately reflected in the clock display, and any change you make directly on the clock will also be immediately reflected in this GUI. You don't need to hit a save or a set button. The changes you make will also be saved to non-volatile storage every 60 seconds or so, so if you cycle the power on the clock it will come back up in the same state.
 # Status Display
 If an important event occurs, a message is displayed for about 5 seconds at the bottom of each screen. Typically you only see these as the clock starts up, typically in this order:
 * _setup..._
@@ -11,7 +6,13 @@ If an important event occurs, a message is displayed for about 5 seconds at the 
 * The clock's IP address
 * _AP Destroyed_ - This only if the clock created an access point because it couldn't connect to WiFi. The access point is closed 30 seconds after it successfully connects.
 * _NTP time received..._
-# Clock
+# Web Interface
+Remember that hostname in the config portal? Go to [elekstubeips.local](http://elekstubeips.local) (or *whateverhostnameyouentered*.local) and you will see this display. If the device you are on doesn't recognize *.local* hostnames, you will need the IP address that is displayed briefly when the clock connects to WiFi (if you don't remember it, just unplug the clock and plug it back in).
+
+Clicking on the three bars at the top left of the page allows you to navigate to each screen.
+
+When you make a change with this GUI it is immediately reflected in the clock display, and any change you make directly on the clock will also be immediately reflected in this GUI. You don't need to hit a save or a set button. The changes you make will also be saved to non-volatile storage every 60 seconds or so, so if you cycle the power on the clock it will come back up in the same state.
+## Clock
 You can set the clock display format using the clock menu. All changes are immediately reflected in the clock display. A key field here is the *Timezone Definition*, this sets the timezone and the DST rules. Follow the link on the GUI to find the right string for your location:
 
 ![Clock](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/clock.jpg)
@@ -21,7 +22,7 @@ This is the backlight configuration screen. You can select different effects fro
 
 ![LEDs](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/leds.jpg)
 
-# Files
+## Files
 This screen allows you to change the clock face and the weather icons.
 
 * Select either *Clock Faces* or *Weather Icons* at the top to see the list for each.
@@ -30,7 +31,7 @@ This screen allows you to change the clock face and the weather icons.
 * You can delete clock faces by clicking on the trash can icon - you can delete the currently selected set.
 
 ![Clock Faces](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/faces.jpg)
-# Weather
+## Weather
 This screen allows you to configure the weather forecast shown when *Display* mode is set to *weather*.
 
 The weather information is retrieved from [openweathermap.org](https://openweathermap.org/) using version 2.5 of their API. You will need to get an API key from them to use with this software. This free plan allows you to make 1,000,000 calls to their API per month. That is over 32,000 calls per day, or around 1 call every 3 seconds. The firmware makes a call once every 30 minutes, so you could run several clocks with the one API key and not worry.
@@ -46,8 +47,30 @@ You can also click the *Get Weather* button to force an update if you want to. T
 
 ![Clock Faces](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/weather.jpg)
 
-# Info
+## Info
 This screen is for the data nerds amongst you. It shows interesting information about the clock such as IP address, MAC address, Program size, free heap, file system size, free space on the file system, last time it synced the time with NTP etc. etc.
+# Clock Buttons
+You can control some aspects of the clock using the buttons on the clock. You can:
+* Change the clock face
+* Change the weather icons
+* Switch between time/date/weather display
+* Run the screen saver
+* Override the on/off state of the clock (turn it _off_ if it is _on_ or turn it _on_ if it is _off_)
+* Briefly turn the clock on if it is _off_.
+## If the Clock Display is Off
+_Off_ means it is in the off period set in the web GUI, rather than that the screen saver is running:
+* Click or pressing any button will display the time/date/weather at full brightness for 10 seconds.
+* Long pressing the power button will turn the clock back on until you either long press it again, or the until the end of the next _on_ period.
+## If the Clock Display is On
+### If the screen saver is On
+Clicking any button (or using the web GUI) will turn the screen saver off.
+### If the screen saver is off
+* Clicking the power button will turn the screen saver on.
+* Long pressing the power button will turn the clock _off_ (i.e. change the display to whatever you have configured for the off period in the web GUI) until you either long press it again, or until the end of the next _off_ period.
+* Clicking the mode button will cycle through the time/date/weather displays.
+* Long-pressing the mode button will draw the Clock Faces menu if you are on the time or date display, or draw the Weather Icons menu if you  are on the weather display.
+  * Long press the mode button again to exit the menu without making a change
+  * Press the left and right buttons to move up and down(!) in the menu. Note a little arrow is displayed to indicate if there are more items off the bottom or top of the menu.
+  * Click the mode button to select an item - the menu will be removed and the clock face/weather icons will change if you selected a different one.
 
-# Buttons
-The *Mode* button on the clock cycles through the time, date and weather displays. If you have the Clock web page open at the time that you click this button, you will see the *Display* value change every time you click this button, which I think is pretty cool!
+
