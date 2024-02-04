@@ -47,6 +47,30 @@ You can also click the *Get Weather* button to force an update if you want to. T
 
 ![Clock Faces](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/weather.jpg)
 
+## Screen Saver
+There are a choice of two screen savers:
+* Blank, which turns the power off to the displays, but not the LEDs
+* Matrix, which displays a digital rain screen saver based on the effect used in the Matrix movies
+Other feature include:
+* You can adjust the idle time before the screen saver comes on from 1 to 120 minutes, or never.
+* You can trigger the screen saver manually by clicking the _power_ button.
+* Any interaction with the clock will cancel the screen saver, i.e. click any button or interact with the clock using the web GUI
+### Blank Screen Saver
+This just turns the power off to the displays. The web page looks like this:
+
+![Blank screen saver configuration](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/screen_saver_2.jpg)
+### Matrix Screen Saver
+You configure many aspects of this including:
+* The animation speed
+* The color, brightness and saturation
+* Enable/disable color cycling
+This is what the config screen looks like:
+
+![Matrix screen saver configuration](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/screen_saver_1.jpg)
+
+This is what the display looks like:
+
+![Matrix screen saver](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/matrix.jpg)
 ## Info
 This screen is for the data nerds amongst you. It shows interesting information about the clock such as IP address, MAC address, Program size, free heap, file system size, free space on the file system, last time it synced the time with NTP etc. etc.
 # Clock Buttons
@@ -64,7 +88,7 @@ _Off_ means it is in the off period set in the web GUI, rather than that the scr
 ## If the Clock Display is On
 ### If the screen saver is On
 Clicking any button (or using the web GUI) will turn the screen saver off.
-### If the screen saver is off
+### If the Screen Saver is Off
 * Clicking the power button will turn the screen saver on.
 * Long pressing the power button will turn the clock _off_ (i.e. change the display to whatever you have configured for the off period in the web GUI) until you either long press it again, or until the end of the next _off_ period.
 * Clicking the mode button will cycle through the time/date/weather displays.
@@ -72,5 +96,6 @@ Clicking any button (or using the web GUI) will turn the screen saver off.
   * Long press the mode button again to exit the menu without making a change
   * Press the left and right buttons to move up and down(!) in the menu. Note a little arrow is displayed to indicate if there are more items off the bottom or top of the menu.
   * Click the mode button to select an item - the menu will be removed and the clock face/weather icons will change if you selected a different one.
+![Faces menu](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/menu.jpg)
 
 
