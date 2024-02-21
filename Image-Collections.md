@@ -22,8 +22,8 @@ pip install cairosvg
 
 Run it with the -h argument to see this help:
 ```text
-usage: batch_convert_images.py [-?] [-b BACKGROUND_COLOR] [-o OUTPUT] [-p {1,8,16,24,32}] [-d] [--brightness BRIGHTNESS] [--add ADD] [--contrast CONTRAST]
-                               [-c COLS] [-r ROWS] [-w WIDTH] [-h HEIGHT] [-t] [-f] [-i] [-s] [--scale_icon]
+usage: batch_convert_images.py [-?] [-b BACKGROUND_COLOR] [-o OUTPUT] [-p {1,2,4,8,16,24,32}] [-d] [--brightness BRIGHTNESS] [--add ADD] [--contrast CONTRAST] [-c COLS] [-r ROWS] [-w WIDTH]
+                               [-h HEIGHT] [-t] [-f] [-i] [--invert] [-s] [--scale_icon SCALE_ICON]
                                file [file ...]
 
 Batch convert image files, including output to 16 bit RGB565 format (default!)
@@ -37,7 +37,7 @@ options:
                         background color used when downsampling images with an alpha channel, e.g WHITE or BLACK - defaults to BLACK
   -o OUTPUT, --output OUTPUT
                         output file type - defaults to bmp
-  -p {1,8,16,24,32}, --bpp {1,8,16,24,32}
+  -p {1,2,4,8,16,24,32}, --bpp {1,2,4,8,16,24,32}
                         bits per pixel - defaults to 16
   -d, --dither          use dithering when downsampling
   --brightness BRIGHTNESS
@@ -53,8 +53,10 @@ options:
   -t, --trim            trim input image to content - applied after scaling if used
   -f, --fuzzy           use a fuzzy trim when trimming, used in conjuction with -t
   -i, --info            only show image info
+  --invert              Invert colors
   -s, --scale           scale the input/tile to 135x240 maintaining aspect ratio
-  --scale_icon          scale the input/tile to 128x128 maintaining aspect ratio
+  --scale_icon SCALE_ICON
+                        scale the input/tile to valxval maintaining aspect ratio. Default is to not scale
 ```
 This will actually output any image format supported by the pillow library, but the aim is to produce .bmp files. Note that if it is processing a binary file (ends in .bin) it doesn't down-sample, scale, trim etc. The resulting .bmp file can be processed after it has been created
 
