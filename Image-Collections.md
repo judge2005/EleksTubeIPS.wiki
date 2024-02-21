@@ -20,7 +20,7 @@ pip install pillow
 pip install cairosvg
 ```
 
-Run it with the -h argument to see this help:
+Run it with the -? argument to see this help:
 ```text
 usage: batch_convert_images.py [-?] [-b BACKGROUND_COLOR] [-o OUTPUT] [-p {1,2,4,8,16,24,32}] [-d] [--brightness BRIGHTNESS] [--add ADD] [--contrast CONTRAST] [-c COLS] [-r ROWS] [-w WIDTH]
                                [-h HEIGHT] [-t] [-f] [-i] [--invert] [-s] [--scale_icon SCALE_ICON]
