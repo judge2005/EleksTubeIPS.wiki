@@ -71,7 +71,7 @@ This is what the config screen looks like:
 This is what the display looks like:
 
 ![Matrix screen saver](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/matrix.jpg)
-### MQTT/Home Assistant
+## MQTT/Home Assistant
 Starting v1.5.0 the clock exposes some functionality using MQTT and Home Assistant Discovery. Specifically it exposes controls for movement and luminance sensors:
 * The display brightness can be set using MQTT, allowing you to use a luminance sensor to control the screen brightness (for example)
 * The screen saver timer can be reset using MQTT, so if you set a delay timer for when the screen saver starts, you can use a movement/occupancy sensor to reset the timer whenever there is movement detected.
