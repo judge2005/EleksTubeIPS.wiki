@@ -71,6 +71,36 @@ This is what the config screen looks like:
 This is what the display looks like:
 
 ![Matrix screen saver](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/matrix.jpg)
+### MQTT/Home Assistant
+Starting v1.5.0 the clock exposes some functionality using MQTT and Home Assistant Discovery. Specifically it exposes controls for movement and luminance sensors:
+* The display brightness can be set using MQTT, allowing you to use a luminance sensor to control the screen brightness (for example)
+* The screen saver timer can be reset using MQTT, so if you set a delay timer for when the screen saver starts, you can use a movement/occupancy sensor to reset the timer whenever there is movement detected.
+
+To use this, set the MQTT broker connection information in the MQTT screen:
+
+![MQTT configuration](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/mqtt.jpg)
+
+The clock will publish Home Assistant Discovery messages to MQTT, so if you have MQTT integrated with Home Assitant, the clock will automatically appear as a device with several entities:
+
+![Home Assistant Device](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/HA.jpg)
+
+These are the control topics (replace _<SSID>_ with the clock's SSID):
+
+* clock/\<SSID\>/brightness/set - should be in the range 10 through 255
+* clock/\<SSID\>/screen_saver/set - should be the string "ON" or "OFF"
+* clock/\<SSID\>/screen_saver_delay/set - should be a number in the range 0 through 120 - it is the time in minutes with 0 meaning always off
+
+These are the discovery topics:
+
+* homeassistant/number/\<SSID\>/brightness/config
+* homeassistant/switch/\<SSID\>/screen_saver/config
+* homeassistant/number/\<SSID\>/screen_saver_delay/config
+
+These are the state topics:
+
+* clock/\<SSID\>/persistent/state - this is everything that can be configured using the web GUI
+* clock/\<SSID\>/volatile/state - this includes the brightness and screen saver state
+
 ## Info
 This screen is for the data nerds amongst you. It shows interesting information about the clock such as IP address, MAC address, Program size, free heap, file system size, free space on the file system, last time it synced the time with NTP etc. etc.
 # Clock Buttons
