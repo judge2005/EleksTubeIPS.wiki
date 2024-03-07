@@ -17,7 +17,7 @@ You can set the clock display format using the clock menu. All changes are immed
 
 ![Clock](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/clock.jpg)
 
-# LEDs
+## LEDs
 This is the backlight configuration screen. You can select different effects from the drop down and configure each one:
 
 ![LEDs](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/leds.jpg)
