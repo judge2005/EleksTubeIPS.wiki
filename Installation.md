@@ -44,6 +44,7 @@ python esptool.py --chip esp32 --port <your port name> --baud 460800 --before de
 - Go the the [Adafruit Web Tools page](https://adafruit.github.io/Adafruit_WebSerial_ESPTool/).
 - Set the the baud rate to 921600
 - Use the table below to upload the files. The web tools page only allows you to upload 4 files at once. Do the first four first, then the last one:
+
 | Binary | Location |
 | ------------- | ------------- |
 | bootloader.bin | 0x1000 |
