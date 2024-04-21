@@ -40,6 +40,18 @@ These are the binaries and the locations they need to be flashed to:
 ```
 python esptool.py --chip esp32 --port <your port name> --baud 460800 --before default_reset --after hard_reset write_flash -z --flash_mode dio --flash_freq 40m --flash_size 4MB 0x1000 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin 0x180000 littlefs.bin
 ```
+## Using the Adafruit Web Tools
+- Go the the [Adafruit Web Tools page](https://adafruit.github.io/Adafruit_WebSerial_ESPTool/).
+- Set the the baud rate to 921600
+- Use the table below to upload the files. The web tools page only allows you to upload 4 files at once. Do the first four first, then the last one:
+| Binary | Location |
+| ------------- | ------------- |
+| bootloader.bin | 0x1000 |
+| partitions.bin | 0x8000 |
+| boot_app0.bin | 0xe000 |
+| firmware.bin | 0x10000 |
+| littlefs.bin | 0x180000 |
+
 # Restore the Original Firmware
 If you want to or need to:
 ```
