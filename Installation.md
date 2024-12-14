@@ -7,6 +7,7 @@ Once you have installed python and esptool.py run this command (replace _\<your 
 ```
 esptool.py --port <your port name> read_flash 0x0 0x400000 elekstubeipsv1.bin
 ```
+Note that some clocks need to be put in boot mode by holding down the power button while it is being plugged in.
 # Installation #
 I recommend you do a full install, i.e. choose 'Full Install' if you use the web browser method, or flash all of the binaries if you use one of the other methods.
 
