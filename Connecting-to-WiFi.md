@@ -16,4 +16,4 @@ After you have connected successfully you should see this page (the clock will a
 
 ![Connected](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/info.jpg)
 
-Once you are connected to WiFi you will be able to connect to the GUI using http://<hostname>.local/, for example [http://ipstube.local/](http://ipstube.local/)
+Once you are connected to WiFi you will be able to connect to the GUI using http://\<hostname\>.local/, for example [http://ipstube.local/](http://ipstube.local/)
