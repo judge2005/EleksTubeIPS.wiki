@@ -131,6 +131,8 @@ These are the discovery topics:
 * homeassistant/switch/\<SSID\>/screen_saver/config
 * homeassistant/number/\<SSID\>/screen_saver_delay/config
 * homeassistant/text/\<SSID\>/custom/config
+* homeassistant/light/\<SSID\>/backlight/config
+* homeassistant/light/\<SSID\>/underlight/config
 
 These are the state topics:
 
