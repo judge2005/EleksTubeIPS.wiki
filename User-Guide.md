@@ -105,16 +105,25 @@ The clock will publish Home Assistant Discovery messages to MQTT, so if you have
 
 These are the control topics (replace _<SSID>_ with the clock's SSID):
 
-* clock/\<SSID\>/brightness/set - should be in the range 10 through 255
-* clock/\<SSID\>/screen_saver/set - should be the string "ON" or "OFF"
-* clock/\<SSID\>/screen_saver_delay/set - should be a number in the range 0 through 120 - it is the time in minutes with 0 meaning always off
-* clock/\<SSID\>/custom/set - should be a 6 character string, for example "10_99_2" would display '10 99 2'
+* clock/\<SSID\>/set/brightness - should be in the range 10 through 255
+* clock/\<SSID\>/set/screen_saver - should be the string "ON" or "OFF"
+* clock/\<SSID\>/set/screen_saver_delay - should be a number in the range 0 through 120 - it is the time in minutes with 0 meaning always off
+* clock/\<SSID\>/set/custom - should be a 6 character string, for example "10_99_2" would display '10 99 2'
   * String format:
     * numbers 0-9,
     * ':' for colon
     * ' ' and '_' for space
     * 'a' and 'p' for AM and PM
     * send 'clear' or empty string to stop displaying custom data
+* Backlight control
+  * clock/\<SSID\>/set/backlight_hs - sets the hue and saturation of the backlight. Format is _<hue>,<saturation>_. hue is a floating point number in the range 0 to 360. saturation is a floating point number in the range 0 to 100.
+  * clock/\<SSID\>/set/backlight_state - "ON" or "OFF"
+  * clock/\<SSID\>/set/backlight_brightness - 0 through 255
+* Underlight control - only availble for the IPSTube firmware
+  * clock/\<SSID\>/underlight_hs - sets the hue and saturation of the underlight. Format is _<hue>,<saturation>_. hue is a floating point number in the range 0 to 360. saturation is a floating point number in the range 0 to 100.
+  * clock/\<SSID\>/underlight_state - "ON" or "OFF"
+  * clock/\<SSID\>/set/underlight_brightness - 0 through 255
+
 
 These are the discovery topics:
 
