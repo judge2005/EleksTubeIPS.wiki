@@ -126,6 +126,10 @@ These are the state topics:
 * clock/\<SSID\>/persistent/state - this is everything that can be configured using the web GUI
 * clock/\<SSID\>/volatile/state - this includes the brightness, screen saver state and custom display state
 
+## Network
+With this screen you can:
+* Change the hostname of the clock, which is essential if you have more than one clock of the same type on your network. The clock will restart if you change the hostname.
+* Enable the Access Point. This allows you to modify which network the clock is connected to, and allows you to modify the hostname of the clock.
 ## Info
 This screen is for the data nerds amongst you. It shows interesting information about the clock such as IP address, MAC address, Program size, free heap, file system size, free space on the file system, last time it synced the time with NTP etc. etc.
 # Clock Buttons
