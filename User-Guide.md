@@ -44,8 +44,8 @@ The full set of weather icons is available at https://github.com/judge2005/Eleks
 ### Slides
 There are only two slide sets provided with the firmware. They are:
 
-- anime_female
-- blank
+* anime_female
+* blank
 
 _blank_ is there only to free up space on the clock if you aren't displaying images.
 ## Weather
@@ -61,6 +61,8 @@ On this screen you will need to provide:
 * Choose *Imperial* for farenheit and *Metric* for celsius. Openweathermap reports the temperatures in Kelvin, but I didn't think anyone would want to display those.
 
 You can also click the *Get Weather* button to force an update if you want to. The display can take over 10 seconds to redraw with the new data.
+
+The _Foreground Color_ section is used to control the color of the _monochrome_ weather icons. You can tweak this to match the number icons used by the clock
 
 ![Clock Faces](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/weather.jpg)
 
