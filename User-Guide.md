@@ -26,7 +26,7 @@ This is the backlight configuration screen. You can select different effects fro
 ## Files
 This screen allows you to change the clock face and the weather icons.
 
-* Select either *Clock Faces*, *Weather Icons* or *Slides* at the top to see the list for each.
+* Select either *Clock Faces*, *Weather Icons* or *Slide Show* at the top to see the list for each.
 * The current clock face/icon set is hilighted in blue, click on another one to change it. Changing takes a few seconds (it has to unzip the new images), you will see circular meters displayed showing the progress.
 * You can upload additional clock faces by clicking on the *Upload* button.
 * You can delete clock faces by clicking on the trash can icon - you can't delete the currently selected set.
