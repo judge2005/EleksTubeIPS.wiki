@@ -149,6 +149,9 @@ With this screen you can:
 ![Main Menu](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/network.jpg)
 ## Info
 This screen is for the data nerds amongst you. It shows interesting information about the clock such as IP address, MAC address, Program size, free heap, file system size, free space on the file system, last time it synced the time with NTP etc. etc.
+
+![Main Menu](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/info.jpg)
+
 # Clock Buttons
 You can control some aspects of the clock using the buttons on the clock. You can:
 * Change the clock face
