@@ -9,7 +9,8 @@ If an important event occurs, a message is displayed for about 5 seconds at the 
 # Web Interface
 Remember that hostname in the config portal? Go to [elekstubeips.local](http://elekstubeips.local) (or *whateverhostnameyouentered*.local) and you will see this display. If the device you are on doesn't recognize *.local* hostnames, you will need the IP address that is displayed briefly when the clock connects to WiFi (if you don't remember it, just unplug the clock and plug it back in).
 
-Clicking on the three bars at the top left of the page allows you to navigate to each screen.
+Clicking on the three bars at the top left of the page allows you to navigate to each screen:
+![Main Menu](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/main_menu.jpg)
 
 When you make a change with this GUI it is immediately reflected in the clock display, and any change you make directly on the clock will also be immediately reflected in this GUI. You don't need to hit a save or a set button. The changes you make will also be saved to non-volatile storage every 60 seconds or so, so if you cycle the power on the clock it will come back up in the same state.
 ## Clock
