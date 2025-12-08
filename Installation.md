@@ -3,9 +3,18 @@ If this is your first install you might want to back up the existing firmware, h
 
 The preferred method of installation is to use a web browser, which has to be one of Chrome, Edge or Opera.
 # Backup #
-Once you have installed python and esptool.py run this command (replace _\<your port name\>_ with the actual port your clock is connected to and adjust for location of files etc):
+Once you have installed python and esptool.py run this command (replace _\<your port name\>_ with the actual port your clock is connected to and adjust for location of files etc).
+
+For ipstube clock (H401 and H402):
+
 ```
-esptool.py --port <your port name> read_flash 0x0 0x400000 elekstubeipsv1.bin
+esptool.py --port <your port name> read_flash 0x0 0x800000 backup.bin
+```
+
+For every other supported clock:
+
+```
+esptool.py --port <your port name> read_flash 0x0 0x400000 backup.bin
 ```
 Note that some clocks need to be put in boot mode by holding down the power button while it is being plugged in.
 # Installation #
@@ -57,7 +66,7 @@ python esptool.py --chip esp32 --port <your port name> --baud 460800 --before de
 # Restore the Original Firmware
 If you want to or need to:
 ```
-esptool.py --port <your port name> write_flash 0x0 elekstubeipsv1.bin
+esptool.py --port <your port name> write_flash 0x0 backup.bin
 ```
 You might need to specify baud rate and flash frequency
 # Notes
