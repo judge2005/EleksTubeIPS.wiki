@@ -20,7 +20,7 @@ Note that some clocks need to be put in boot mode by holding down the power butt
 # Installation #
 The easiest way is to use Chrome or Edge on a computer.
 
-Go [here](https://judge2005.github.io/EleksTubeIPS/) and follow the instructions.
+Go [here](https://judge2005.github.io/EleksTubeIPS/) and follow the instructions, or use one of the other options explained below
 
 ## Other Web Download Tools
 [Adafruit WebSerial ESPTool](https://adafruit.github.io/Adafruit_WebSerial_ESPTool/). You can only flash four files at a time. Flash all but littlefs.bin first, then flash littlefs.bin. You will need the table of file names and locations in the section below.
