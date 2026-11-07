@@ -18,7 +18,8 @@ esptool.py --port <your port name> read_flash 0x0 0x400000 backup.bin
 ```
 Note that some clocks need to be put in boot mode by holding down the power button while it is being plugged in.
 # Installation #
-## Using a Web Browser
+The easiest way is to use Chrome or Edge on a computer.
+
 Go [here](https://judge2005.github.io/EleksTubeIPS/) and follow the instructions.
 
 ## Other Web Download Tools
