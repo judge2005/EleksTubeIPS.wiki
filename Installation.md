@@ -18,14 +18,10 @@ esptool.py --port <your port name> read_flash 0x0 0x400000 backup.bin
 ```
 Note that some clocks need to be put in boot mode by holding down the power button while it is being plugged in.
 # Installation #
-I recommend you do a full install, i.e. choose 'Full Install' if you use the web browser method, or flash all of the binaries if you use one of the other methods.
-
-If you installed the previous version, you could get away with just choosing 'Firmware Only' option if you use the web browser method, or just flashing _firmware.bin_ if you use one of the other methods.
 ## Using a Web Browser
-Go [here](https://www.nixies.us/projects/elekstubeips-clock/) and scroll down to the _Installation_ section.
+Go [here](https://judge2005.github.io/EleksTubeIPS/) and follow the instructions.
 
-- Choose 'Full Install'. If this is the first time installing this software, choose 'erase' from the dialog that pops up, otherwise you only need to install the software. If the clock can't connect to WiFi you will be given the option to configure the connection.
-### Other Web Download Tools
+## Other Web Download Tools
 [Adafruit WebSerial ESPTool](https://adafruit.github.io/Adafruit_WebSerial_ESPTool/). You can only flash four files at a time. Flash all but littlefs.bin first, then flash littlefs.bin. You will need the table of file names and locations in the section below.
 ## Using the Download Tool
 
