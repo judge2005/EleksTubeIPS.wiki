@@ -1,180 +1,223 @@
 # Status Display
-If an important event occurs, a message is displayed for about 5 seconds at the bottom of each screen. Typically you only see these as the clock starts up, typically in this order:
-* _setup..._
-* _Connecting..._ - The clock is trying to connect to WiFi
-* The clock's SSID
-* The clock's IP address
-* _AP Destroyed_ - This only if the clock created an access point because it couldn't connect to WiFi. The access point is closed 30 seconds after it successfully connects.
-* _NTP time received..._
+Messages appear for a few seconds at the bottom of the displays, mostly while the clock starts:
+
+| Message | Meaning |
+|---|---|
+| setup... | The clock is starting. |
+| Connecting... | It's joining your Wi-Fi network. |
+| WiFi network and WiFi password | The access point is on, see [Connecting to Wi-Fi](#connecting-to-wi-fi). |
+| WiFi problem | The access point is on, and this is why the clock can't join a network: Wrong password?, Network not found or Can't connect. |
+| An IP address, such as 192.168.1.50 | It has joined your Wi-Fi network at that address. |
+| AP Destroyed... | The access point has closed. |
+| NTP time received... | It has set its time from the time server. |
+| Not enough space! | There isn't room for the clock face, weather icons or slide show it was changing to, so it kept the one it had. See [Files](#files). |
+| Not enough memory! | The clock was too busy serving web pages to load the clock face, weather icons or slide show it was changing to, so it kept the one it had. Wait a minute and try again. |
+| Couldn't unpack! | The clock face, weather icons or slide show it was changing to couldn't be loaded, so it's showing the one before. The [Files](#files) page says why. |
+
 # Web Interface
-Remember that hostname in the config portal? Go to [elekstubeips.local](http://elekstubeips.local) (or *whateverhostnameyouentered*.local) and you will see this display. If the device you are on doesn't recognize *.local* hostnames, you will need the IP address that is displayed briefly when the clock connects to WiFi (if you don't remember it, just unplug the clock and plug it back in).
+Go to http://elekstubeips.local, or your clock's hostname followed by `.local`. If that doesn't work on your phone or computer, use the IP address the clock shows when it joins your Wi-Fi network. To see it again, unplug the clock and plug it back in. If the web UI has a login, set on the [Network](#network) page, your browser asks for it.
 
-Clicking on the three bars at the top left of the page allows you to navigate to each screen:
+<img src="https://github.com/judge2005/EleksTubeIPS/raw/main/docs/ui/clock.webp" alt="The Clock page in the light theme" width="360"> <img src="https://github.com/judge2005/EleksTubeIPS/raw/main/docs/ui/clock-dark.webp" alt="The Clock page in the dark theme" width="360">
 
-![Main Menu](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/main_menu.jpg)
+At the top of every page:
 
-When you make a change with this GUI it is immediately reflected in the clock display, and any change you make directly on the clock will also be immediately reflected in this GUI. You don't need to hit a save or a set button. The changes you make will also be saved to non-volatile storage every 60 seconds or so, so if you cycle the power on the clock it will come back up in the same state.
+* The menu button, on the left, goes to the other pages.
+* The **i** button opens the part of this guide for that page.
+* The moon or sun button switches between the light and dark themes. Until you use it, the web UI follows your phone's or computer's light or dark setting. After that, the browser remembers your choice.
+
+<img src="https://github.com/judge2005/EleksTubeIPS/raw/main/docs/ui/menu.webp" alt="The menu" width="360">
+
+There's no Save button. A change takes effect on the clock straight away, and the clock saves it within a minute, so it's kept when the clock restarts. Changes made with the clock's buttons or from Home Assistant appear in the web UI as they happen.
+
 ## Clock
-You can set the clock display format using the clock menu. All changes are immediately reflected in the clock display. A key field here is the *Timezone Definition*, this sets the timezone and the DST rules. Follow the link on the GUI to find the right string for your location:
 
-![Clock](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/clock.jpg)
+<img src="https://github.com/judge2005/EleksTubeIPS/raw/main/docs/ui/clock.webp" alt="The Clock page" width="400">
+
+* **Display** chooses what the clock shows: the **Time**, the **Date**, the **Weather** forecast or a **Slide Show** of pictures. The clock's mode button does the same.
+* **Cycle Time, Date, Weather** shows each of the time, the date and the weather for this many seconds, then moves on to the next. 0 turns it off. The weather is skipped if there's no OpenWeatherMap API key. A slide show isn't part of the cycle, and gives way to the time.
+* **Number of Digits**, **12/24 Hour** and **Leading Zero** are shown when Display is Time:
+  * **Six** shows hours, minutes and seconds.
+  * **Four AM/PM** shows hours and minutes, a flashing colon, and AM or PM on the last display in 12-hour time.
+  * **Four + Weather** shows today's forecast on the last display instead.
+  * **Four + Picture** shows a picture from the slide show on the last display instead, changing every 10 seconds.
+  * **Leading Zero** shows a 0 before single-digit hours, such as 09:30 rather than 9:30.
+* **Date Format** is shown when Display is Date: DD-MM-YY, MM-DD-YY or YY-MM-DD.
+* **Display On** sets the hours the displays are on. Drag the two handles. In "7 - 23", the displays come on at 7:00 and go off at 23:00. If the two numbers are the same, the displays are always on.
+* **Off State** chooses what the displays do outside those hours: **Blank** turns them off, **Dim** carries on showing the same things more dimly, still cycling through the time, date and weather if Cycle Time, Date, Weather is set, and **Matrix** shows the digital rain animation, in the colors set on the [Screen Saver](#screen-saver) page.
+* **Brightness** sets how bright the displays are, from 10 to 255.
+* **Timezone Definition** tells the clock its offset from UTC and when daylight saving time starts and ends. Find your area in [this list](https://github.com/nayarsystems/posix_tz_db/blob/master/zones.csv) and copy the text from its second column, without the quotes, such as `EST5EDT,M3.2.0,M11.1.0` for America/New_York.
 
 ## LEDs
-This is the backlight configuration screen. You can select different effects from the drop down and configure each one:
 
-![LEDs](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/leds.jpg)
+<img src="https://github.com/judge2005/EleksTubeIPS/raw/main/docs/ui/leds.webp" alt="The LEDs page" width="400">
+
+The LEDs light the displays from below.
+
+* **Backlight Pattern**:
+  * **Dark** turns them off.
+  * **Constant** is one steady color.
+  * **Rainbow** moves every color across the LEDs.
+  * **Pulse** and **Breath** fade one color up and down, Breath more smoothly.
+  * **Aurora** is like Rainbow, with a choice of how different neighboring LEDs' colors are.
+* **Speed**, from 1 to 20, is for every pattern except Dark and Constant.
+* **Colors Per Led**, from 1 to 10, is for Aurora. Higher numbers make neighboring LEDs' colors more different.
+* **Hue**, **Saturation** and **Brightness** set the color, or use the color picker below them. Rainbow and Aurora use every hue, so they don't show Hue.
 
 ## Files
-This screen allows you to change the clock face and the weather icons.
 
-* Select either *Clock Faces*, *Weather Icons* or *Slide Show* at the top to see the list for each.
-* The current clock face/icon set is hilighted in blue, click on another one to change it. Changing takes a few seconds (it has to unzip the new images), you will see circular meters displayed showing the progress.
-* You can upload additional clock faces by clicking on the *Upload* button.
-* You can delete clock faces by clicking on the trash can icon - you can't delete the currently selected set.
+<img src="https://github.com/judge2005/EleksTubeIPS/raw/main/docs/ui/files.webp" alt="The Files page" width="400">
 
-![Clock Faces](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/faces.jpg)
-### Clock Faces
-You can find additional clock faces here:
+The clock's images come in sets, each in a `.tar.gz` file: clock faces, weather icons and slide shows.
 
-- https://github.com/judge2005/EleksTubeIPS/tree/main/more_faces
-- https://github.com/Spider19996/Tube-Clock-Faces
+* Choose **Clock Faces**, **Weather Icons** or **Slide Show** at the top to list them. The one in use is highlighted.
+* Tap a name to use it. Changing takes a few seconds while the clock unpacks the images, and the displays show its progress.
+* **Upload** adds a set from your phone or computer. One with the same name as a set already on the clock replaces it.
+* The trash button deletes a set. You can't delete the one in use.
+* **Free space** shows how much room is left for more.
 
-You can also make your own either using your own images or using others available on the internet. There is explained elsewhere in this documentation.
+The set in use in each list is also kept unpacked, which takes more room than its file. For example, the maxclassic weather icons take about 450 KB unpacked, and monochrome about 8 KB. If there isn't room for the set you tap, the clock keeps the one it had, and the Files page says so. Delete sets you don't use, or switch to smaller weather icons or the blank slide show, then try again. If it says the clock was too busy, it was short of memory while serving web pages, so wait a minute and try again.
 
-### Weather Icons
-The full set of weather icons is available at https://github.com/judge2005/EleksTubeIPS/tree/main/weather_icons
-### Slides
-There are only two slide sets provided with the firmware. They are:
+You can also choose sets with the [clock's buttons](#clock-buttons), and upload and delete them over MQTT, see [Uploading files over MQTT](#uploading-files-over-mqtt).
 
-* anime_female
-* blank
+More clock faces are in [more_faces](../more_faces) and at [Spider19996/Tube-Clock-Faces](https://github.com/Spider19996/Tube-Clock-Faces), and more weather icons in [weather_icons](../weather_icons). The clock comes with two slide shows, anime_female and blank. blank is there to free up space if you don't show pictures. To make your own sets, see [Image Collections](https://github.com/judge2005/EleksTubeIPS/wiki/Image-Collections) in the upstream wiki.
 
-_blank_ is there only to free up space on the clock if you aren't displaying images.
 ## Weather
-This screen allows you to configure the weather forecast shown when *Display* mode is set to *weather*.
 
-The weather information is retrieved from [openweathermap.org](https://openweathermap.org/) using version 2.5 of their API. You will need to get an API key from them to use with this software. This free plan allows you to make 1,000,000 calls to their API per month. That is over 32,000 calls per day, or around 1 call every 3 seconds. The firmware makes a call once every 30 minutes, so you could run several clocks with the one API key and not worry.
+<img src="https://github.com/judge2005/EleksTubeIPS/raw/main/docs/ui/weather.webp" alt="The Weather page" width="400">
 
-The code for retrieval of the weather data is well encapsulated, so if you have some other source of data you would prefer to use, you could always write a class to do so.
+The forecast comes from [OpenWeatherMap](https://openweathermap.org/), and a free account is enough. The clock fetches it every 15 minutes.
 
-On this screen you will need to provide:
-* Your API key
-* The latitude and longitude you want the weather forecast for. It isn't hard to get this from google.
-* Choose *Imperial* for farenheit and *Metric* for celsius. Openweathermap reports the temperatures in Kelvin, but I didn't think anyone would want to display those.
+* **OpenWeatherMap API Key**: create an account and an API key, and paste it here. Once it's set, the web UI shows dots instead of the key. To change it, type the new one over them.
+* **Latitude** and **Longitude** are where the forecast is for, in degrees, such as 40.7128 and -74.0060 for New York. Map apps show them, for example when you right-click a place in Google Maps.
+* **Units**: **Imperial** for °F, or **Metric** for °C.
+* **Get Weather** fetches the forecast now. The displays take a few seconds to redraw.
+* **Foreground Color** is the color of monochrome weather icons, such as the monochrome set, so you can match them to your clock face. Colored icon sets ignore it.
 
-You can also click the *Get Weather* button to force an update if you want to. The display can take over 10 seconds to redraw with the new data.
-
-The _Foreground Color_ section is used to control the color of the _monochrome_ weather icons. You can tweak this to match the number icons used by the clock
-
-![Clock Faces](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/weather.jpg)
+<img src="https://github.com/judge2005/EleksTubeIPS/raw/main/docs/weather_display.jpg" alt="A clock showing the weather forecast" width="400">
 
 ## Screen Saver
-There are a choice of two screen savers:
-* Blank, which turns the power off to the displays, but not the LEDs
-* Matrix, which displays a digital rain screen saver based on the effect used in the Matrix movies
-Other feature include:
-* You can adjust the idle time before the screen saver comes on from 1 to 120 minutes, or never.
-* You can trigger the screen saver manually by clicking the _power_ button.
-* Any interaction with the clock will cancel the screen saver, i.e. click any button or interact with the clock using the web GUI
-### Blank Screen Saver
-This just turns the power off to the displays. The web page looks like this:
 
-![Blank screen saver configuration](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/screen_saver_2.jpg)
-### Matrix Screen Saver
-You configure many aspects of this including:
-* The animation speed
-* The color, brightness and saturation
-* Enable/disable color cycling
-This is what the config screen looks like:
+<img src="https://github.com/judge2005/EleksTubeIPS/raw/main/docs/ui/screen-saver.webp" alt="The Screen Saver page" width="400">
 
-![Matrix screen saver configuration](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/screen_saver_1.jpg)
+The screen saver starts when nobody has used the clock for a while. Any button on the clock, or any change in the web UI, stops it. To start it straight away, press the clock's power button.
 
-This is what the display looks like:
+* **Delay** is how many minutes it waits, from 1 to 120. 0 turns the screen saver off.
+* **Off State** chooses the screen saver: **Blank** turns the displays off, but not the LEDs, and **Matrix** shows a digital rain animation like the one in The Matrix.
+* **Animation Speed**, **Hue Cycling**, **Hue Cycle Time** and **Colors** set up the Matrix animation, here and when the Clock page's Off State is Matrix. Hue Cycling moves the animation's color through every hue, taking Hue Cycle Time seconds for each round.
 
-![Matrix screen saver](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/matrix.jpg)
-## MQTT/Home Assistant
-Starting v1.5.0 the clock exposes some functionality using MQTT and Home Assistant Discovery. Specifically it exposes controls for movement and luminance sensors:
-* The display brightness can be set using MQTT, allowing you to use a luminance sensor to control the screen brightness (for example)
-* The screen saver timer can be reset using MQTT, so if you set a delay timer for when the screen saver starts, you can use a movement/occupancy sensor to reset the timer whenever there is movement detected.
+<img src="https://github.com/judge2005/EleksTubeIPS/raw/main/docs/matrix.jpg" alt="A clock showing the Matrix screen saver" width="400">
 
-To use this, set the MQTT broker connection information in the MQTT screen:
+## MQTT and Home Assistant
 
-![MQTT configuration](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/mqtt.jpg)
+<img src="https://github.com/judge2005/EleksTubeIPS/raw/main/docs/ui/mqtt.webp" alt="The MQTT page" width="400">
 
-The clock will publish Home Assistant Discovery messages to MQTT, so if you have MQTT integrated with Home Assitant, the clock will automatically appear as a device with several entities:
+Connect the clock to an MQTT broker, such as Home Assistant's Mosquitto add-on, to control it from Home Assistant or your own scripts.
 
-![Home Assistant Device](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/HA.jpg)
+* **Broker IP Address** and **Broker Port**: the broker's address, and its port, usually 1883.
+* **User** and **Password**: the broker's login, if it has one. Once the password is set, the web UI shows dots instead of it. To change it, type the new one over them.
 
-These are the control topics (replace _<SSID>_ with the clock's SSID):
+If Home Assistant's MQTT integration uses the same broker, the clock appears in Home Assistant by itself, with almost every setting in the web UI. Everyday ones are listed under Controls, and set-and-forget ones under Configuration.
 
-* clock/\<SSID\>/set/brightness - should be in the range 10 through 255
-* clock/\<SSID\>/set/screen_saver - should be the string "ON" or "OFF"
-* clock/\<SSID\>/set/screen_saver_delay - should be a number in the range 0 through 120 - it is the time in minutes with 0 meaning always off
-* clock/\<SSID\>/set/custom - should be a 6 character string, for example "10_99_2" would display '10 99 2'
-  * String format:
-    * numbers 0-9,
-    * ':' for colon
-    * ' ' and '_' for space
-    * 'a' and 'p' for AM and PM
-    * send 'clear' or empty string to stop displaying custom data
-* Backlight control
-  * clock/\<SSID\>/set/backlight_hs - sets the hue and saturation of the backlight. Format is _<hue>,<saturation>_. hue is a floating point number in the range 0 to 360. saturation is a floating point number in the range 0 to 100.
-  * clock/\<SSID\>/set/backlight_state - "ON" or "OFF"
-  * clock/\<SSID\>/set/backlight_brightness - 0 through 255
-* Underlight control - only availble for the IPSTube firmware
-  * clock/\<SSID\>/underlight_hs - sets the hue and saturation of the underlight. Format is _<hue>,<saturation>_. hue is a floating point number in the range 0 to 360. saturation is a floating point number in the range 0 to 100.
-  * clock/\<SSID\>/underlight_state - "ON" or "OFF"
-  * clock/\<SSID\>/set/underlight_brightness - 0 through 255
+<img src="https://github.com/judge2005/EleksTubeIPS/raw/main/docs/ha_controls.png" alt="The clock's Controls in Home Assistant" width="380"> <img src="https://github.com/judge2005/EleksTubeIPS/raw/main/docs/ha_configuration.png" alt="The clock's Configuration in Home Assistant" width="380">
 
+Topics start with `clock/<id>`, where `<id>` is the clock's **MQTT ID** from the [Info](#info) page, such as `A1B2C3elekstubeips`. It doesn't change when you change the hostname.
 
-These are the discovery topics:
+| Topic | Payload |
+|---|---|
+| `clock/<id>/set/brightness` | 10 to 255 |
+| `clock/<id>/set/display` | 0 for the time, 1 the date, 2 the weather, 3 the slide show |
+| `clock/<id>/set/screen_saver` | `ON` or `OFF` |
+| `clock/<id>/set/custom` | Up to six characters to show instead of the time, see [Showing your own text](#showing-your-own-text) |
+| `clock/<id>/set/backlight_state` | `ON` or `OFF` |
+| `clock/<id>/set/backlight_hs` | Hue from 0 to 360 and saturation from 0 to 100, such as `240,100` |
+| `clock/<id>/set/backlight_brightness` | 0 to 255 |
+| `clock/<id>/set/restart` | Anything. Restarts the clock. Don't set the retain flag. |
 
-* homeassistant/number/\<SSID\>/brightness/config
-* homeassistant/switch/\<SSID\>/screen_saver/config
-* homeassistant/number/\<SSID\>/screen_saver_delay/config
-* homeassistant/text/\<SSID\>/custom/config
-* homeassistant/light/\<SSID\>/backlight/config
-* homeassistant/light/\<SSID\>/underlight/config
+IPSTube clocks have the same three topics for the underlight, such as `clock/<id>/set/underlight_hs`, though it's turned on and off together with the backlight. Every other setting has a topic too, which Home Assistant shows under the entity's **MQTT INFO**.
 
-These are the state topics:
-
-* clock/\<SSID\>/persistent/state - this is everything that can be configured using the web GUI
-* clock/\<SSID\>/volatile/state - this includes the brightness, screen saver state and custom display state
+The clock publishes its state on `clock/<id>/volatile/state` (brightness, display, screen saver, backlight and custom text) and `clock/<id>/persistent/state` (the settings, without passwords or the API key), and `online` or `offline` on `clock/<id>/availability`.
 
 ## Network
-With this screen you can:
-* Change the hostname of the clock, which is essential if you have more than one clock of the same type on your network. The clock will restart if you change the hostname.
-* Enable the Access Point. This allows you to modify which network the clock is connected to, and allows you to modify the hostname of the clock.
 
-![Main Menu](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/network.jpg)
+<img src="https://github.com/judge2005/EleksTubeIPS/raw/main/docs/ui/network.webp" alt="The Network page" width="400">
+
+* **Hostname** is the clock's name on your network, so the web UI is at http://*hostname*.local. Give each clock its own. It can have letters, digits and hyphens, without a hyphen at either end. The clock restarts when you change it.
+* **Time Server** is where the clock gets the time, by name or IP address, such as a server on your own network. The default is pool.ntp.org.
+* **Web UI User** and **Web UI Password** set a login for the web UI. Set both and the clock asks for them before every page, upload and `/custom` request. Clear either one to turn the login off. The user can have letters, digits and `. _ - @`, and the password letters, digits, spaces and punctuation, without accents. Setting or changing the login disconnects any web UI that's open, so reload it and log in. If you forget the login, start the clock where it can't join your Wi-Fi, connect to its access point, choose **Configure Clock** and change it here, since the clock doesn't ask for it over its access point.
+* **WiFi AP Password** is the access point's password. Type your own, at least 8 characters, or clear it for a new random one. A new password is used the next time the access point starts.
+* **WiFi AP** turns the access point on or off, for example to move the clock to a different network, see [Connecting to Wi-Fi](#connecting-to-wi-fi). If the clock is on your network, the access point closes by itself once nobody has been on it for 10 minutes.
+
 ## Info
-This screen is for the data nerds amongst you. It shows interesting information about the clock such as IP address, MAC address, Program size, free heap, file system size, free space on the file system, last time it synced the time with NTP etc. etc.
 
-![Main Menu](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/cinfo.jpg)
+<img src="https://github.com/judge2005/EleksTubeIPS/raw/main/docs/ui/info.webp" alt="The Info page" width="400">
 
-# Clock Buttons
-You can control some aspects of the clock using the buttons on the clock. You can:
-* Change the clock face
-* Change the weather icons
-* Switch between time/date/weather display
-* Run the screen saver
-* Override the on/off state of the clock (turn it _off_ if it is _on_ or turn it _on_ if it is _off_)
-* Briefly turn the clock on if it is _off_.
-## If the Clock Display is Off
-_Off_ means it is in the off period set in the web GUI, rather than that the screen saver is running:
-* Click or pressing any button will display the time/date/weather at full brightness for 10 seconds.
-* Long pressing the power button will turn the clock back on until you either long press it again, or the until the end of the next _on_ period.
-## If the Clock Display is On
-### If the screen saver is On
-Clicking any button (or using the web GUI) will turn the screen saver off.
-### If the Screen Saver is Off
-* Clicking the power button will turn the screen saver on.
-* Long pressing the power button will turn the clock _off_ (i.e. change the display to whatever you have configured for the off period in the web GUI) until you either long press it again, or until the end of the next _off_ period.
-* Clicking the mode button will cycle through the time/date/weather displays.
-* Long-pressing the mode button will draw the Clock Faces menu if you are on the time or date display, or draw the Weather Icons menu if you  are on the weather display.
-  * Long press the mode button again to exit the menu without making a change
-  * Press the left and right buttons to move up and down(!) in the menu. Note a little arrow is displayed to indicate if there are more items off the bottom or top of the menu.
-  * Click the mode button to select an item - the menu will be removed and the clock face/weather icons will change if you selected a different one.
-![Faces menu](https://github.com/judge2005/EleksTubeIPS/blob/main/docs/menu.jpg)
+Details of the clock, mostly for troubleshooting:
 
+* **Software Rev** is the firmware version.
+* **IP Address**, **MAC Address** and **Connected To**, the Wi-Fi network the clock is on.
+* **Access Point** is the name of the clock's access point.
+* **MQTT ID** is what the clock's MQTT topics and Home Assistant entities are named after.
+* The **Heap** rows show how much memory is free, and the **Sketch** and **File System** rows how much flash.
+* **Uptime** is how long since the clock last started.
+* **Last Sync Time** is when the clock last got the time from the time server, and **Sync Failed Msg** and **Sync Failed Count** say why and how often that failed.
 
+## Clock buttons
+
+EleksTube and PCBWay PunkCyber clocks have four buttons: left, right, mode and power. The Si Hai has the same four, and the IPSTube has just power. The firmware doesn't use the NovelLife SE's buttons.
+
+When the screen saver is running, pressing any button stops it, and does nothing else.
+
+When the displays are on:
+
+* Press power to start the screen saver.
+* Hold power to turn the displays off, until you hold it again or until the next time Display On turns them on.
+* Press mode to switch between the time, the date, the weather and the slide show.
+* Hold mode for a menu of clock faces, or of weather icons or slide shows when they're showing. Press left and right to move up and down the list, press mode to choose, or hold mode to close the menu without changing anything.
+
+<img src="https://github.com/judge2005/EleksTubeIPS/raw/main/docs/menu.jpg" alt="The clock face menu on the clock's displays" width="400">
+
+When the displays are off for the night (outside the Display On hours):
+
+* Press any button to show the displays for 10 seconds.
+* Hold power to turn the displays back on, until you hold it again or until the next time Display On turns them off.
+
+On the IPSTube, pressing power switches between the time, the date, the weather and the slide show, and holding it works as above.
+
+## Showing your own text
+
+The clock can show up to six characters instead of the time, one on each display, drawn with the clock face's images: digits, `:`, `a` for AM, `p` for PM, and a space or `_` for a blank display. Anything else shows as a blank. Send `clear`, or nothing, to go back to the time.
+
+Over HTTP, for example with curl:
+
+```
+curl -d value=12:34 http://<clock>/custom
+curl -d value=clear http://<clock>/custom
+```
+
+`curl http://<clock>/custom` replies with the text being shown. If the web UI has a login, add it with `-u <user>:<password>`. Over MQTT, publish the text to `clock/<id>/set/custom`, see [MQTT and Home Assistant](#mqtt-and-home-assistant).
+
+## Uploading files over MQTT
+
+Topics start with `clock/<id>`, where `<id>` is the **MQTT ID** shown on the clock's [Info](#info) page, for example `A1B2C3elekstubeips`.
+
+| Action | Topic | Payload |
+|---|---|---|
+| Upload | `clock/<id>/files/upload/<set>/<name>` | The `.tar.gz` file |
+| Delete | `clock/<id>/files/delete/<set>/<name>` | Anything, or empty |
+
+`<set>` is `faces`, `weather` or `slides`. `<name>` is the name without `.tar.gz`: up to 25 characters, without `/`, `\` or `"`. Don't publish these with the retain flag, or the clock will repeat the upload or delete every time it reconnects.
+
+The clock reports the result on `clock/<id>/files/status`:
+
+```json
+{"action":"upload","set":"slides","name":"solar","status":"ok"}
+```
+
+Instead of `ok`, `status` can be `invalid name`, `unknown set`, `unknown action`, `not a .tar.gz file`, `not enough space`, `could not create file`, `write failed`, `rename failed` or `file not found`.
+
+For example, with Mosquitto's command-line client:
+
+```
+mosquitto_pub -h <broker> -u <user> -P <password> \
+  -t clock/A1B2C3elekstubeips/files/upload/slides/solar -f solar.tar.gz
+```
